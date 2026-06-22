@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#aa6556" />
+  <title>Agendar pelo WhatsApp | Dra. Márcia Dias Odontologia</title>
+  <meta name="description" content="Monte sua mensagem em poucos toques: escolha o serviço, o dia e o turno e fale direto com a equipe da Dra. Márcia Dias no WhatsApp." />
+  <meta name="robots" content="noindex" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2232%22%20height%3D%2232%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23c19479%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23aa6556%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M16%207c-3-2.3-7.3-1.8-8.9%201.5-1.4%202.9-.4%207%20.9%2010.1.6%201.6%201.3%203.8%202.1%205.3.5%201%201.9.9%202.3-.2.4-1.4.9-3.1%201.4-4.2.4-.9%201.5-.9%201.9%200%20.5%201.1%201%202.8%201.4%204.2.4%201.1%201.8%201.2%202.3.2.8-1.5%201.5-3.7%202.1-5.3%201.3-3.1%202.3-7.2.9-10.1C23.3%205.2%2019%204.7%2016%207Z%22%20fill%3D%22%23fff%22%2F%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+/* =========================================================
+   Marcia Dias Odontologia — Agendar pelo WhatsApp
+   Paleta (salmão): #c19479  #aa6556  #4e1e05 — Fonte: Montserrat
+========================================================= */
+:root {
+  --tan: #c19479;
+  --terra: #aa6556;
+  --brown: #4e1e05;
+  --terra-600: #9a5a4d;
+  --terra-700: #834236;
+  --tan-600: #b07f63;
+  --soft: #f4e6df;
+  --cream: #fbf7f3;
+  --cream-2: #f5ece4;
+  --ink: #3a2010;
+  --ink-soft: #6b5347;
+  --white: #ffffff;
+  --wa: #25d366;
+  --wa-700: #1da851;
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 18px 50px -18px rgba(78, 30, 5, 0.28);
+
+  --radius: 22px;
+  --radius-sm: 14px;
+  --radius-lg: 30px;
+  --container: 820px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); color: var(--ink); background: var(--cream);
+  line-height: 1.6; font-weight: 400; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased; min-height: 100dvh;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* Background blobs */
+.bg-decor { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(80px); }
+.blob--1 { width: 520px; height: 520px; background: radial-gradient(circle, var(--terra), transparent 65%); top: -200px; right: -160px; opacity: 0.38; }
+.blob--2 { width: 460px; height: 460px; background: radial-gradient(circle, var(--tan), transparent 65%); bottom: -180px; left: -180px; opacity: 0.5; }
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.wrap { width: min(100% - 2rem, var(--container)); margin-inline: auto; }
+
+/* ---------- Topbar ---------- */
+.topbar { padding: 1.1rem 0; }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; }
+.brand__mark {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;
+  background: linear-gradient(140deg, var(--tan), var(--terra)); color: #fff;
+  box-shadow: 0 8px 18px -6px rgba(170, 101, 86, 0.6);
+}
+.brand__text { display: flex; flex-direction: column; line-height: 1.05; }
+.brand__text strong { font-size: 1.05rem; font-weight: 700; color: var(--brown); letter-spacing: -0.01em; }
+.brand__text small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terra); }
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; font-weight: 600;
+  color: var(--terra-700); padding: 0.5rem 0.95rem; border-radius: 100px;
+  border: 1px solid rgba(170, 101, 86, 0.25); background: var(--glass-bg-strong);
+  transition: transform 0.3s var(--ease), border-color 0.3s, color 0.3s;
+}
+.back-link:hover { transform: translateX(-2px); border-color: var(--terra); }
+
+/* ---------- Hero head ---------- */
+.head { text-align: center; padding: 1rem 0 1.6rem; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 600;
+  color: var(--brown); background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
+  padding: 0.45rem 0.95rem; border-radius: 100px; margin-bottom: 1rem;
+}
+.eyebrow svg { color: var(--wa-700); }
+.head h1 { font-size: clamp(1.7rem, 1.1rem + 2.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; color: var(--brown); line-height: 1.12; }
+.head p { color: var(--ink-soft); margin-top: 0.7rem; font-size: 1rem; max-width: 52ch; margin-inline: auto; }
+
+/* ---------- Card / Steps ---------- */
+.card { border-radius: var(--radius-lg); padding: clamp(1.4rem, 1rem + 2vw, 2.4rem); margin-bottom: 2rem; }
+.step { margin-bottom: 2rem; }
+.step:last-of-type { margin-bottom: 0; }
+.step__label { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; }
+.step__num {
+  display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%;
+  background: linear-gradient(140deg, var(--tan), var(--terra)); color: #fff; font-weight: 700; font-size: 0.9rem;
+  box-shadow: 0 6px 14px -6px rgba(170, 101, 86, 0.7);
+}
+.step__label h2 { font-size: 1.12rem; font-weight: 700; color: var(--brown); letter-spacing: -0.01em; }
+.step__label span.opt { font-size: 0.72rem; font-weight: 600; color: var(--ink-soft); margin-left: 0.35rem; }
+
+/* ---------- Service grid ---------- */
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+.chip {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem;
+  text-align: left; padding: 0.95rem 0.95rem; border-radius: var(--radius-sm);
+  background: var(--glass-bg-strong); border: 1.5px solid rgba(170, 101, 86, 0.16);
+  transition: transform 0.25s var(--ease), border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.chip:hover { transform: translateY(-3px); border-color: rgba(170, 101, 86, 0.4); box-shadow: 0 16px 30px -20px rgba(78,30,5,0.45); }
+.chip__icon {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(140deg, rgba(193, 148, 121, 0.22), rgba(170, 101, 86, 0.18)); color: var(--terra-700);
+  transition: background 0.25s, color 0.25s;
+}
+.chip__name { font-size: 0.9rem; font-weight: 600; color: var(--brown); line-height: 1.25; }
+.chip__check {
+  position: absolute; top: 0.65rem; right: 0.65rem; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--wa); color: #fff;
+  opacity: 0; transform: scale(0.4); transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.chip.selected { border-color: var(--terra); background: linear-gradient(160deg, #fff, var(--soft)); box-shadow: 0 18px 34px -20px rgba(170,101,86,0.6); }
+.chip.selected .chip__icon { background: linear-gradient(140deg, var(--terra), var(--terra-700)); color: #fff; }
+.chip.selected .chip__check { opacity: 1; transform: scale(1); }
+
+/* ---------- "Outro" input ---------- */
+.outro-field { margin-top: 0.85rem; display: none; }
+.outro-field.show { display: block; animation: drop 0.3s var(--ease); }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+
+.field-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 0.4rem; }
+input[type="text"], input[type="date"] {
+  width: 100%; font-family: inherit; font-size: 0.98rem; color: var(--ink);
+  padding: 0.85rem 1rem; border-radius: var(--radius-sm);
+  background: var(--white); border: 1.5px solid rgba(170, 101, 86, 0.22);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+input[type="text"]:focus, input[type="date"]:focus {
+  outline: none; border-color: var(--terra); box-shadow: 0 0 0 4px rgba(170, 101, 86, 0.14);
+}
+input::placeholder { color: #b7a79c; }
+
+/* ---------- Day quick chips ---------- */
+.quick-days { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+.quick {
+  font-size: 0.85rem; font-weight: 600; color: var(--terra-700);
+  padding: 0.5rem 0.95rem; border-radius: 100px; background: var(--glass-bg-strong);
+  border: 1.5px solid rgba(170, 101, 86, 0.2); transition: all 0.25s var(--ease);
+}
+.quick:hover { border-color: var(--terra); transform: translateY(-2px); }
+.quick.selected { background: linear-gradient(135deg, var(--terra), var(--terra-700)); color: #fff; border-color: transparent; }
+
+/* ---------- Turno ---------- */
+.turnos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.turno {
+  position: relative; display: flex; align-items: center; gap: 0.85rem; text-align: left;
+  padding: 1rem 1.1rem; border-radius: var(--radius-sm);
+  background: var(--glass-bg-strong); border: 1.5px solid rgba(170, 101, 86, 0.16);
+  transition: transform 0.25s var(--ease), border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.turno:hover { transform: translateY(-3px); border-color: rgba(170, 101, 86, 0.4); }
+.turno__icon {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+  background: linear-gradient(140deg, rgba(193, 148, 121, 0.22), rgba(170, 101, 86, 0.18)); color: var(--terra-700);
+  transition: background 0.25s, color 0.25s;
+}
+.turno strong { display: block; font-size: 0.98rem; font-weight: 700; color: var(--brown); }
+.turno small { font-size: 0.78rem; color: var(--ink-soft); }
+.turno.selected { border-color: var(--terra); background: linear-gradient(160deg, #fff, var(--soft)); box-shadow: 0 18px 34px -20px rgba(170,101,86,0.6); }
+.turno.selected .turno__icon { background: linear-gradient(140deg, var(--terra), var(--terra-700)); color: #fff; }
+
+/* ---------- Preview ---------- */
+.preview {
+  border-radius: var(--radius); padding: 1.2rem 1.3rem; margin-top: 0.4rem;
+  background: linear-gradient(160deg, #eafff1, #d9f7e4); border: 1px solid rgba(37, 211, 102, 0.28);
+}
+.preview__top { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.7rem; }
+.preview__top svg { color: var(--wa-700); }
+.preview__top span { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--wa-700); }
+.preview__bubble {
+  background: #fff; border-radius: 4px 16px 16px 16px; padding: 0.9rem 1.05rem;
+  font-size: 0.95rem; color: var(--ink); line-height: 1.55; white-space: pre-wrap;
+  box-shadow: 0 6px 18px -10px rgba(0,0,0,0.18);
+}
+.preview__bubble .ph { color: #b0a59c; font-style: italic; }
+
+/* ---------- Submit ---------- */
+.actions { margin-top: 1.6rem; }
+.btn-wa {
+  display: flex; align-items: center; justify-content: center; gap: 0.65rem; width: 100%;
+  font-weight: 700; font-size: 1.05rem; color: #fff; padding: 1.1rem 1.5rem; border-radius: 100px;
+  background: linear-gradient(135deg, var(--wa), var(--wa-700));
+  box-shadow: 0 16px 32px -12px rgba(37, 211, 102, 0.7);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), opacity 0.3s, filter 0.3s;
+}
+.btn-wa:hover { transform: translateY(-3px); box-shadow: 0 22px 40px -12px rgba(37, 211, 102, 0.85); }
+.btn-wa:disabled { opacity: 0.5; filter: grayscale(0.4); cursor: not-allowed; transform: none; box-shadow: none; }
+.hint { text-align: center; font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.85rem; min-height: 1.1em; transition: color 0.2s; }
+.hint.warn { color: var(--terra-700); font-weight: 600; }
+
+/* ---------- Footer ---------- */
+.foot { text-align: center; padding: 1.5rem 0 2.5rem; color: var(--ink-soft); font-size: 0.82rem; }
+.foot a { color: var(--terra-700); font-weight: 600; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 620px) {
+  .services { grid-template-columns: repeat(2, 1fr); }
+  .turnos { grid-template-columns: 1fr; }
+  .brand__text small { display: none; }
+}
+@media (max-width: 380px) {
+  .services { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+  </div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Márcia Dias Odontologia — início">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 5c-3.4-2.6-8.4-2-10.2 1.7-1.6 3.3-.4 8 1 11.6.7 1.8 1.5 4.3 2.4 6 .6 1.1 2.2 1 2.6-.2.5-1.6 1-3.6 1.6-4.8.5-1 1.7-1 2.2 0 .6 1.2 1.1 3.2 1.6 4.8.4 1.2 2 1.3 2.6.2.9-1.7 1.7-4.2 2.4-6 1.4-3.6 2.6-8.3 1-11.6C24.4 3 19.4 2.4 16 5Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand__text"><strong>Márcia Dias</strong><small>Odontologia</small></span>
+      </a>
+      <a class="back-link" href="index.html">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+        Voltar ao site
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="head">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.728-.607z"/></svg>
+        Agendamento rápido
+      </span>
+      <h1>Monte sua mensagem em segundos</h1>
+      <p>Escolha o serviço, o dia e o turno. A gente prepara o texto e você envia direto no WhatsApp. 😊</p>
+    </div>
+
+    <form class="card glass" id="builder" novalidate>
+      <!-- STEP 1 — Serviço -->
+      <section class="step">
+        <div class="step__label">
+          <span class="step__num">1</span>
+          <h2>Serviço desejado</h2>
+        </div>
+
+        <div class="services" id="services" role="radiogroup" aria-label="Serviço desejado">
+          <!-- Ortodontia -->
+          <button type="button" class="chip" role="radio" aria-checked="false" data-service="Ortodontia">
+            <span class="chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 8h16M4 8v8a2 2 0 002 2h12a2 2 0 002-2V8M7 8V6m5 2V6m5 2V6M7 12h.01M12 12h.01M17 12h.01"/></svg></span>
+            <span class="chip__name">Ortodontia</span>
+          </button>
+          <!-- Aparelho -->
+          <button type="button" class="chip" role="radio" aria-checked="false" data-service="Aparelho Ortodôntico">
+            <span class="chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M5 9h14M5 13h14M9 5v14M13 5v14"/></svg></span>
+            <span class="chip__name">Aparelho Ortodôntico</span>
+          </button>
+          <!-- Alinhadores -->
+          <button type="button" class="chip" role="radio" aria-checked="false" data-service="Alinhadores Invisíveis">
+            <span class="chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 4h10l-1 7a4 4 0 01-8 0L7 4zM6 20h12"/></svg></span>
+            <span class="chip__name">Alinhadores Invisíveis</span>
+          </button>
+          <!-- Clareamento -->
+          <button type="button" class="chip" role="radio" aria-checked="false" data-service="Clareamento Dental">
+            <span class="chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.5 5 5.5.5-4 4 1 5.5L12 20l-5 -1.5 1-5.5-4-4L10.5 8 12 3z"/></svg></span>
+            <span class="chip__name">Clareamento Dental</span>
+          </button>
+          <!-- Implantes -->
+          <button type="button" class="chip" role="radio" aria-checked="false" data-service="Implantes">
+            <span class="chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 2c-3 0-5 2-5 5 0 2 1 3 1 6s-1 9 2 9c1.5 0 1.5-3 2-3s.5 3 2 3c3 0 1-6 1-9s1-4 1-6c0-3-2-5-4-5z"/></svg></span>
+            <span class="chip__name">Implantes</span>
+          </button>
+          <!-- Estética -->
+          <button type="button" class="chip" role="radio" aria-checked="false" data-service="Estética do Sorriso">
+            <span class="chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 14s2-6 8-6 8 6 8 6M8 14v2a4 4 0 008 0v-2"/></svg></span>
+            <span class="chip__name">Estética do Sorriso</span>
+          </button>
+          <!-- Limpeza -->
+          <button type="button" class="chip" role="radio" aria-checked="false" data-service="Limpeza & Profilaxia">
+            <span class="chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg></span>
+            <span class="chip__name">Limpeza & Profilaxia</span>
+          </button>
+          <!-- Canal -->
+          <button type="button" class="chip" role="radio" aria-checked="false" data-service="Tratamento de Canal">
+            <span class="chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 3v6l-4 9a3 3 0 003 3h8a3 3 0 003-3l-4-9V3M8 3h8M9 12h6"/></svg></span>
+            <span class="chip__name">Tratamento de Canal</span>
+          </button>
+          <!-- Outro -->
+          <button type="button" class="chip" role="radio" aria-checked="false" data-service="Outro" data-outro="true">
+            <span class="chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <span class="chip__name">Outro</span>
+          </button>
+        </div>
+
+        <div class="outro-field" id="outroField">
+          <label class="field-label" for="outroInput">Qual serviço você procura?</label>
+          <input type="text" id="outroInput" maxlength="80" placeholder="Ex.: dúvida sobre valores, retorno, urgência…" autocomplete="off" />
+        </div>
+      </section>
+
+      <!-- STEP 2 — Dia -->
+      <section class="step">
+        <div class="step__label">
+          <span class="step__num">2</span>
+          <h2>Dia desejado <span class="opt">(opcional)</span></h2>
+        </div>
+
+        <div class="quick-days" id="quickDays" role="group" aria-label="Atalhos de data">
+          <button type="button" class="quick" data-offset="0">Hoje</button>
+          <button type="button" class="quick" data-offset="1">Amanhã</button>
+          <button type="button" class="quick" data-offset="7">Próxima semana</button>
+        </div>
+        <label class="field-label" for="dateInput">Ou escolha uma data específica</label>
+        <input type="date" id="dateInput" />
+      </section>
+
+      <!-- STEP 3 — Turno -->
+      <section class="step">
+        <div class="step__label">
+          <span class="step__num">3</span>
+          <h2>Turno desejado <span class="opt">(opcional)</span></h2>
+        </div>
+
+        <div class="turnos" id="turnos" role="radiogroup" aria-label="Turno desejado">
+          <button type="button" class="turno" role="radio" aria-checked="false" data-turno="Manhã" data-detail="9h às 12h">
+            <span class="turno__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></span>
+            <span><strong>Manhã</strong><small>9h às 12h</small></span>
+          </button>
+          <button type="button" class="turno" role="radio" aria-checked="false" data-turno="Tarde" data-detail="13h às 19h">
+            <span class="turno__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M17 18a5 5 0 00-10 0M12 2.5v3M4.2 9.2l1.8 1.4M19.8 9.2l-1.8 1.4M2.5 18h19M8 21.5h8"/></svg></span>
+            <span><strong>Tarde</strong><small>13h às 19h</small></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Preview -->
+      <div class="preview" aria-live="polite">
+        <div class="preview__top">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.728-.607z"/></svg>
+          <span>Prévia da mensagem</span>
+        </div>
+        <div class="preview__bubble" id="preview"></div>
+      </div>
+
+      <!-- Action -->
+      <div class="actions">
+        <button type="submit" class="btn-wa" id="sendBtn" disabled>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.728-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Enviar no WhatsApp
+        </button>
+        <p class="hint" id="hint">Selecione um serviço para liberar o envio.</p>
+      </div>
+    </form>
+  </main>
+
+  <footer class="foot">
+    <p>Dra. Márcia Dias — Odontologia &amp; Ortodontia • CRO-RJ 32558<br>
+    <a href="index.html">Voltar à página inicial</a></p>
+  </footer>
+
+  <script>
+(function () {
+  "use strict";
+
+  var WHATSAPP_NUMBER = "5521972753590";
+
+  var state = { service: "", outro: "", date: "", turno: "", turnoDetail: "" };
+
+  var servicesEl = document.getElementById("services");
+  var turnosEl = document.getElementById("turnos");
+  var quickEl = document.getElementById("quickDays");
+  var outroField = document.getElementById("outroField");
+  var outroInput = document.getElementById("outroInput");
+  var dateInput = document.getElementById("dateInput");
+  var preview = document.getElementById("preview");
+  var sendBtn = document.getElementById("sendBtn");
+  var hint = document.getElementById("hint");
+  var form = document.getElementById("builder");
+
+  // Data mínima = hoje
+  var today = new Date();
+  var pad = function (n) { return String(n).padStart(2, "0"); };
+  var toISO = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  dateInput.min = toISO(today);
+
+  var WEEKDAYS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  var MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+  function formatDate(iso) {
+    if (!iso) return "";
+    var parts = iso.split("-");
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return WEEKDAYS[d.getDay()] + ", " + d.getDate() + " de " + MONTHS[d.getMonth()];
+  }
+
+  /* ----- Seleção de serviço ----- */
+  servicesEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".chip");
+    if (!btn) return;
+    Array.prototype.forEach.call(servicesEl.querySelectorAll(".chip"), function (c) {
+      c.classList.remove("selected");
+      c.setAttribute("aria-checked", "false");
+    });
+    btn.classList.add("selected");
+    btn.setAttribute("aria-checked", "true");
+    state.service = btn.getAttribute("data-service");
+
+    var isOutro = btn.getAttribute("data-outro") === "true";
+    outroField.classList.toggle("show", isOutro);
+    if (isOutro) { outroInput.focus(); } else { state.outro = ""; outroInput.value = ""; }
+    update();
+  });
+
+  outroInput.addEventListener("input", function () {
+    state.outro = outroInput.value.trim();
+    update();
+  });
+
+  /* ----- Atalhos de dia ----- */
+  quickEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".quick");
+    if (!btn) return;
+    var d = new Date();
+    d.setDate(d.getDate() + Number(btn.getAttribute("data-offset")));
+    dateInput.value = toISO(d);
+    state.date = dateInput.value;
+    markQuick();
+    update();
+  });
+
+  dateInput.addEventListener("change", function () {
+    state.date = dateInput.value;
+    markQuick();
+    update();
+  });
+
+  function markQuick() {
+    Array.prototype.forEach.call(quickEl.querySelectorAll(".quick"), function (q) {
+      var d = new Date();
+      d.setDate(d.getDate() + Number(q.getAttribute("data-offset")));
+      q.classList.toggle("selected", state.date === toISO(d));
+    });
+  }
+
+  /* ----- Turno ----- */
+  turnosEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".turno");
+    if (!btn) return;
+    var already = btn.classList.contains("selected");
+    Array.prototype.forEach.call(turnosEl.querySelectorAll(".turno"), function (t) {
+      t.classList.remove("selected");
+      t.setAttribute("aria-checked", "false");
+    });
+    if (already) {
+      state.turno = ""; state.turnoDetail = "";
+    } else {
+      btn.classList.add("selected");
+      btn.setAttribute("aria-checked", "true");
+      state.turno = btn.getAttribute("data-turno");
+      state.turnoDetail = btn.getAttribute("data-detail");
+    }
+    update();
+  });
+
+  /* ----- Monta a mensagem ----- */
+  function buildMessage() {
+    var serviceLabel = state.service;
+    if (state.service === "Outro") {
+      serviceLabel = state.outro ? state.outro : "";
+    }
+
+    var lines = ["Olá! Gostaria de agendar uma avaliação na Marcia Dias Odontologia. 🦷"];
+    lines.push("");
+    if (serviceLabel) lines.push("• Serviço: " + serviceLabel);
+    if (state.date) lines.push("• Dia desejado: " + formatDate(state.date));
+    if (state.turno) lines.push("• Turno: " + state.turno + " (" + state.turnoDetail + ")");
+    lines.push("");
+    lines.push("Poderia me ajudar com os horários disponíveis?");
+    return lines.join("\n");
+  }
+
+  function update() {
+    var hasService = !!state.service && (state.service !== "Outro" || !!state.outro);
+
+    // Prévia (com placeholders quando vazio)
+    var serviceLabel = state.service === "Outro" ? (state.outro || "—") : (state.service || "—");
+    var html =
+      "Olá! Gostaria de agendar uma avaliação na Marcia Dias Odontologia. 🦷\n\n" +
+      "• Serviço: " + esc(serviceLabel, !state.service || (state.service === "Outro" && !state.outro)) + "\n" +
+      "• Dia desejado: " + esc(state.date ? formatDate(state.date) : "a combinar", !state.date) + "\n" +
+      "• Turno: " + esc(state.turno ? (state.turno + " (" + state.turnoDetail + ")") : "a combinar", !state.turno) + "\n\n" +
+      "Poderia me ajudar com os horários disponíveis?";
+    preview.innerHTML = html;
+
+    sendBtn.disabled = !hasService;
+    if (!state.service) {
+      hint.textContent = "Selecione um serviço para liberar o envio.";
+      hint.classList.remove("warn");
+    } else if (state.service === "Outro" && !state.outro) {
+      hint.textContent = "Escreva qual serviço você procura.";
+      hint.classList.add("warn");
+    } else {
+      hint.textContent = "Tudo pronto! É só enviar. 🎉";
+      hint.classList.remove("warn");
+    }
+  }
+
+  function esc(text, isPlaceholder) {
+    var div = document.createElement("div");
+    div.textContent = text;
+    var safe = div.innerHTML;
+    return isPlaceholder ? '<span class="ph">' + safe + "</span>" : safe;
+  }
+
+  /* ----- Envio ----- */
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sendBtn.disabled) return;
+    var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildMessage());
+    window.open(url, "_blank", "noopener");
+  });
+
+  update();
+})();
+  </script>
+</body>
+</html>
